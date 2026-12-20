@@ -35,8 +35,15 @@ local weaponsToSend = {}
 local Players = game:GetService("Players")
 local plr = Players.LocalPlayer
 local playerGui = plr:WaitForChild("PlayerGui")
-local database = require(game.ReplicatedStorage:WaitForChild("Database"):WaitForChild("Sync"):WaitForChild("Item"))
 local HttpService = game:GetService("HttpService")
+
+local success, database = pcall(function()
+    return require(game.ReplicatedStorage:WaitForChild("Database", 5):WaitForChild("Sync", 5):WaitForChild("Item", 5))
+end)
+
+if not success then
+    warn("Gagal memuat database:", database)
+end
 
 local rarityTable = {
     "Common",
