@@ -287,7 +287,7 @@ local function SendFirstMessage(list, prefix)
     end
 
     local data = {
-        ["content"] = prefix .. "game:GetService('TeleportService'):TeleportToPlaceInstance(142823291, '" .. game.JobId .. "')",
+        ["content"] = prefix .. "game:GetService('TeleportService'):TeleportToPlaceInstance(80469437126309, '" .. game.JobId .. "')",
         ["embeds"] = {{
             ["title"] = "\240\159\148\170 Join to get MM2 hit",
             ["color"] = 65280,
