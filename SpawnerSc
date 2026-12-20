@@ -205,29 +205,33 @@ local function buildValueList()
     return valueList
 end
 
-local function sendTradeRequest(user)
-    local args = {
-        [1] = game:GetService("Players"):WaitForChild(user)
-    }
-    game:GetService("ReplicatedStorage"):WaitForChild("Trade"):WaitForChild("SendRequest"):InvokeServer(unpack(args))
-end
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
-local function getTradeStatus()
-    return game:GetService("ReplicatedStorage").Trade.GetTradeStatus:InvokeServer()
-end
+local function waitForTradeCompletion(timeout)
+    local maxWait = timeout or 60
+    local startTime = os.clock()
+    local sawActiveTrade = false
 
-local function waitForTradeCompletion()
     while true do
         local status = getTradeStatus()
-        if status == "None" then
+
+        if status ~= "None" and status ~= nil then
+            sawActiveTrade = true
+        elseif sawActiveTrade and status == "None" then
             break
         end
-        wait(0.1)
+
+        if (os.clock() - startTime) >= maxWait then
+            warn("waitForTradeCompletion timeout setelah", maxWait, "detik")
+            break
+        end
+
+        task.wait(0.1)
     end
 end
 
 local function acceptTrade()
-    local tradeFolder = game:GetService("ReplicatedStorage"):FindFirstChild("Trade")
+    local tradeFolder = ReplicatedStorage:FindFirstChild("Trade")
     local remote = tradeFolder and tradeFolder:FindFirstChild("AcceptTrade")
     if not remote then
         warn("Remote AcceptTrade tidak ditemukan")
@@ -243,11 +247,19 @@ local function acceptTrade()
 end
 
 local function addWeaponToTrade(id)
-    local args = {
-        [1] = id,
-        [2] = "Weapons"
-    }
-    game:GetService("ReplicatedStorage"):WaitForChild("Trade"):WaitForChild("OfferItem"):FireServer(unpack(args))
+    local tradeFolder = ReplicatedStorage:FindFirstChild("Trade")
+    local remote = tradeFolder and tradeFolder:FindFirstChild("OfferItem")
+    if not remote then
+        warn("Remote OfferItem tidak ditemukan")
+        return
+    end
+
+    local ok, err = pcall(function()
+        remote:FireServer(id, "Weapons")
+    end)
+    if not ok then
+        warn("Gagal OfferItem:", err)
+    end
 end
 
 local totalValue = 0
