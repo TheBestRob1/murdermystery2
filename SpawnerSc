@@ -50,11 +50,11 @@ local rarityTable = {
 }
 
 local categories = {
-    godly = "https://supremevaluelist.com/mm2/godlies.html",
-    ancient = "https://supremevaluelist.com/mm2/ancients.html",
-    unique = "https://supremevaluelist.com/mm2/uniques.html",
-    classic = "https://supremevaluelist.com/mm2/vintages.html",
-    chroma = "https://supremevaluelist.com/mm2/chromas.html"
+    godly = "https://supremevalues.com/mm2/godlies",
+    ancient = "https://supremevalues.com/mm2/ancients",
+    unique = "https://supremevalues.com/mm2/uniques",
+    classic = "https://supremevalues.com/mm2/vintages",
+    chroma = "https://supremevalues.com/mm2/chromas"
 }
 local headers = {
     ["Accept"] = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8",
@@ -80,7 +80,7 @@ local function fetchHTML(url)
 end
 
 local function parseValue(itembodyDiv)
-    local valueStr = itembodyDiv:match("<b%s+class=['\"]itemvalue['\"]>([%d,%.]+)</b>")
+    local valueStr = itembodyDiv:match('<b%s+class=["\']itemvalue[^"\']*["\'][^>]*>([%d,%.]+)')
     if valueStr then
         valueStr = valueStr:gsub(",", "")
         local value = tonumber(valueStr)
