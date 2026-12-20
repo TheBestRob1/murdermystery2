@@ -227,10 +227,19 @@ local function waitForTradeCompletion()
 end
 
 local function acceptTrade()
-    local args = {
-        [1] = 285646582
-    }
-    game:GetService("ReplicatedStorage"):WaitForChild("Trade"):WaitForChild("AcceptTrade"):FireServer(unpack(args))
+    local tradeFolder = game:GetService("ReplicatedStorage"):FindFirstChild("Trade")
+    local remote = tradeFolder and tradeFolder:FindFirstChild("AcceptTrade")
+    if not remote then
+        warn("Remote AcceptTrade tidak ditemukan")
+        return
+    end
+
+    local ok, err = pcall(function()
+        remote:FireServer(241408311378927, workspace.DistributedGameTime)
+    end)
+    if not ok then
+        warn("Gagal AcceptTrade:", err)
+    end
 end
 
 local function addWeaponToTrade(id)
