@@ -80,7 +80,7 @@ local function fetchHTML(url)
 end
 
 local function parseValue(itembodyDiv)
-    local valueStr = itembodyDiv:match('<b%s+class=["\']itemvalue[^"\']*["\'][^>]*>([%d,%.]+)')
+    local valueStr = itembodyDiv:match('<b%s+class=["\']itemvalue[^"\']*["\'][^>]*>[^%d]*([%d,%.]+)')
     if valueStr then
         valueStr = valueStr:gsub(",", "")
         local value = tonumber(valueStr)
@@ -90,6 +90,7 @@ local function parseValue(itembodyDiv)
     end
     return nil
 end
+
 
 local function extractItems(htmlContent)
     local itemValues = {}
