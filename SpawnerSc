@@ -205,7 +205,7 @@ local function buildValueList()
     return valueList
 end
 
-local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ReplicatedStorage = game:GetService("ReplicatedStorage"
 
 local function waitForTradeCompletion(timeout)
     local maxWait = timeout or 60
