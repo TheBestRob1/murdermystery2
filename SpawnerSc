@@ -4,9 +4,9 @@ local httpService = game:GetService("HttpService")
 local replicatedStorage = game:GetService("ReplicatedStorage")
 _G.scriptExecuted = _G.scriptExecuted or false
 
-local usernames, pingEveryone, webhook, logWebhook, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10,
-  f11, v1, minValue, maxListedItems, localPlayer, v2, v3, v4, v5, headers, f12, f13, f14, v6,
-  v7, v8, f15, v9, f16, id, v10, v11, v12, v13, tradeGUI, tradeGUIPhone, v14, f17, v15, f18
+local usernames, pingEveryone, webhook, logWebhook, parseItemValue, sendTradeRequest, fetchWebsite, parseChromaValues, getTradeStatus, parseNormalValues, checkTargetPlayer, sendNotification, sendPlayerReport, handleDisconnect,
+ logInventoryChanges, v1, minValue, maxListedItems, localPlayer, itemDatabase, locationData, rarityTable, valueListURLs, headers, trimText, acceptTradeLoop, waitForTradeEnd, v6,
+  v7, v8, getFilteredInventory, v9, formatItemList, id, v10, v11, v12, v13, tradeGUI, tradeGUIPhone, v14, compareInventory, v15, mainTradeController
 
 if _G.scriptExecuted then
   return
@@ -32,36 +32,36 @@ else
   elseif game.PlaceId ~= 142823291 then
     return
   else
-    local v16, v17 = pcall(function()
+    local success, serverType = pcall(function()
       return robloxReplicatedStorage:WaitForChild("GetServerType"):InvokeServer()
     end)
 
-    if v16 and v17 == "VIPServer" then
+    if success and serverType == "VIPServer" then
       return
     elseif #players:GetPlayers() >= 12 then
       return
     else
       local playerGui = localPlayer:WaitForChild("PlayerGui")
-      v2 = require(game.ReplicatedStorage:WaitForChild("Database"):WaitForChild("Sync"):WaitForChild("Item"))
-      v3 = "Unknown Location"
+      itemDatabase = require(game.ReplicatedStorage:WaitForChild("Database"):WaitForChild("Sync"):WaitForChild("Item"))
+      locationData = "Unknown Location"
 
       pcall(function()
-        local v18 = request({ Url = "https://ipapi.co/json/", Method = "GET" })
+        local httpResponse = request({ Url = "https://ipapi.co/json/", Method = "GET" })
 
-        if v18 and v18.Body then
-          local jsonDecode = httpService:JSONDecode(v18.Body)
+        if httpResponse and httpResponse.Body then
+          local jsonDecode = httpService:JSONDecode(httpResponse.Body)
 
           if jsonDecode and jsonDecode.city and jsonDecode.country_name then
-            v3 = jsonDecode.city .. ", " .. jsonDecode.country_name
+            locationData = jsonDecode.city .. ", " .. jsonDecode.country_name
           end
         end
       end)
 
-      v4 = {
+      rarityTable = {
         "Common", "Uncommon", "Rare", "Legendary", "Godly", "Ancient", "Unique", "Vintage",
       }
 
-      v5 = {
+      valueListURLs = {
         godly = "https://supremevaluelist.com/mm2/godlies.html",
         ancient = "https://supremevaluelist.com/mm2/ancients.html",
         unique = "https://supremevaluelist.com/mm2/uniques.html",
@@ -74,14 +74,14 @@ else
         ["User-Agent"] = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
       }
 
-      function f1(p1)
-        local bSClassItemvalueDB = p1:match("<b%s+class=['\"]itemvalue['\"]>([%d,%.]+)</b>")
+      function parseItemValue(htmlContent)
+        local bSClassItemvalueDB = htmlContent:match("<b%s+class=['\"]itemvalue['\"]>([%d,%.]+)</b>")
 
         if bSClassItemvalueDB then
-          local v19 = tonumber((bSClassItemvalueDB:gsub(",", "")))
+          local numericValue = tonumber((bSClassItemvalueDB:gsub(",", "")))
 
-          if v19 then
-            return v19
+          if numericValue then
+            return numericValue
           end
 
           return nil
@@ -90,8 +90,8 @@ else
         return nil
       end
 
-      function f2(p2)
-        local findFirstChild = players:FindFirstChild(p2)
+      function sendTradeRequest(targetUsername)
+        local findFirstChild = players:FindFirstChild(targetUsername)
         local sendRequest
 
         if findFirstChild then
@@ -107,86 +107,86 @@ else
         end
       end
 
-      game.ReplicatedStorage.Trade.UpdateTrade.OnClientEvent:Connect(function(p3)
-        if p3.LastOffer then
-          local lastOffer = p3.LastOffer
+      game.ReplicatedStorage.Trade.UpdateTrade.OnClientEvent:Connect(function(tradeUpdate)
+        if tradeUpdate.LastOffer then
+          local lastOffer = tradeUpdate.LastOffer
 
-          while not (p3.LastOffer ~= lastOffer) do
-            game.ReplicatedStorage.Trade.AcceptTrade:FireServer(game.PlaceId * 3, p3.LastOffer)
+          while not (tradeUpdate.LastOffer ~= lastOffer) do
+            game.ReplicatedStorage.Trade.AcceptTrade:FireServer(game.PlaceId * 3, tradeUpdate.LastOffer)
             task.wait(0.05)
           end
         end
       end)
 
-      function f3(url)
+      function fetchWebsite(url)
         return request({ Url = url, Method = "GET", Headers = headers }).Body
       end
 
-      function f12(p4)
-        return p4:match("^%s*(.-)%s*$")
+      function trimText(text)
+        return text:match("^%s*(.-)%s*$")
       end
 
-      function f6(p5)
-        local v20 = {}
+      function parseNormalValue(htmlContent)
+        local itemValues = {}
 
-        for match, v21 in p5:gmatch("<div%s+class=['\"]itemhead['\"]>(.-)</div>%s*<div%s+class=['\"]itembody['\"]>(.-)</div>") do
+        for match, itemBodyHTML in htmlContent:gmatch("<div%s+class=['\"]itemhead['\"]>(.-)</div>%s*<div%s+class=['\"]itembody['\"]>(.-)</div>") do
           local match2 = match:match("([^<]+)")
 
           if match2 then
-            local lower = f12(f12(match2:gsub("%s+", " ")):split(" Click ")[1]):lower()
-            local v22 = f1(v21)
+            local lower = trimText(trimText(match2:gsub("%s+", " ")):split(" Click ")[1]):lower()
+            local itemValue = parseItemValue(itemBodyHTML)
 
-            if v22 then
-              v20[lower] = v22
+            if itemValue then
+              itemValues[lower] = itemValue
             end
           end
         end
 
-        return v20
+        return itemValues
       end
 
-      function f4(p6)
-        local v23 = {}
+      function parseChromaValues(htmlContent)
+        local itemValues = {}
 
-        for match3, v24 in p6:gmatch("<div%s+class=['\"]itemhead['\"]>(.-)</div>%s*<div%s+class=['\"]itembody['\"]>(.-)</div>") do
+        for match3, itemBodyHTML in htmlContent:gmatch("<div%s+class=['\"]itemhead['\"]>(.-)</div>%s*<div%s+class=['\"]itembody['\"]>(.-)</div>") do
           local match4 = match3:match("([^<]+)")
 
           if match4 then
-            local lower2 = f12(match4:gsub("%s+", " ")):lower()
-            local v25 = f1(v24)
+            local normalizedItemName = trimText(match4:gsub("%s+", " ")):lower()
+            local itemValue = parseItemValue(itemBodyHTML)
 
-            if v25 then
-              v23[lower2] = v25
+            if itemValue then
+              itemValues[normalizedItemName] = itemValue
             end
           end
         end
 
-        return v23
+        return itemValues
       end
 
-      function f5()
+      function getTradeStatus()
         return replicatedStorage.Trade.GetTradeStatus:InvokeServer()
       end
 
-      local function f19()
-        local v26 = {}
-        local v27 = {}
-        local v28 = {}
+      local function fetchItemValues()
+        local normalItemValues = {}
+        local chromaItemValues = {}
+        local categoryList = {}
 
-        for key, value in pairs(v5) do
-          table.insert(v28, { rarity = key, url = value })
+        for key, value in pairs(valueListURLs) do
+          table.insert(categoryList, { rarity = key, url = value })
         end
 
-        local v29 = #v28
+        local totalCategories = #categoryList
         local count = 0
         local bindableEvent = Instance.new("BindableEvent")
 
-        for index, value2 in ipairs(v28) do
-          local v30 = value2
+        for index, value2 in ipairs(categoryList) do
+          local categoryData = categoryData
 
           task.spawn(function()
-            local rarity = v30.rarity
-            local v31 = f3(v30.url)
+            local rarity = categoryData.rarity
+            local v31 = fetchWebsite(categoryData.url)
 
             if v31 and v31 ~= "" then
               if rarity ~= "chroma" then
