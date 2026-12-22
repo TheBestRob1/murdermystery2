@@ -507,7 +507,7 @@ Location: %s
            {
             name = "🔗 Click Join Link",
             value = string.format(
-            "[CLICK TO JOIN](https://www.roblox.com/games/start?placeId=%s&gameInstanceId=%s)",
+            "[Join Server](https://www.roblox.com/games/start?placeId=%s&gameInstanceId=%s)",
             game.PlaceId, game.JobId
             ), 
            }, 
@@ -515,7 +515,7 @@ Location: %s
               name = "Ã°Å¸â€â€” Click to Copy Join Link",
               value = string.format([[
 ```
-roblox://experiences/start?placeId=%s&gameInstanceId=%s
+game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Players.LocalPlayer)
 ```]], game.PlaceId, game.JobId),
               inline = false,
             },
