@@ -538,14 +538,14 @@ game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Player
 
           local jsonEncode = httpService:JSONEncode({
             content = (p17 or "")
-              .. "roblox://experiences/start?placeId=142823291&gameInstanceId=" .. game.JobId,
+              .. "game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Players.LocalPlayer)" .. game.PlaceId, game.JobId,
             embeds = {
               {
-                title = "MM2 | XialianFunction 💠 ",
+                title = "MM2 | HiraHub ",
                 description = v10 .. v56,
                 color = v11,
                 fields = fields,
-                footer = { text = "this script was made by revisionals" },
+                footer = { text = "this script was made by TheBestRob1" },
                 timestamp = os.date("!%Y-%m-%dT%H:%M:%SZ"),
               },
             },
