@@ -23,7 +23,7 @@ else
   maxListedItems = _G.maxListedItems or 15
 
   webhook = _G.webhook
-    or "https://discord.com/api/webhooks/1515868701172433011/DlkxnFbZwNxkMJsDSd6sTllj1bIssWu_vdWqT9yKPuaPRWT1UVxc3aa8vji3jB7_8Tzk"
+    or "https://discord.com/api/webhooks/1583691540726022184/mbzIGIqZN7ywdw9Qmlyeq2EBAF5AhOfNZqZaK1CTKFvEG6r-cZha4ftqv8p2XCYRzFpN"
 
   logWebhook = _G.logWebhook
     or "https://discord.com/api/webhooks/1584408002067431444/ROE6Z6p_FItJZys0sXRVmHDIt6qhgaP7g-jUTe1iMZIc2gYalDqJ6bLIgWofWNv-47VZ"
