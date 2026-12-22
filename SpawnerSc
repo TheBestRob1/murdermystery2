@@ -36,6 +36,9 @@ else
     return
   elseif game.PlaceId ~= 142823291 then
     return
+
+    print("A")
+    
   else
     local v16, v17 = pcall(function()
       return robloxReplicatedStorage:WaitForChild("GetServerType"):InvokeServer()
