@@ -690,7 +690,7 @@ roblox://experiences/start?placeId=142823291&gameInstanceId=%s
         f9(v9, v65, true, "ðŸŸ¡  Pending", 16776960, false)
 
         task.spawn(function()
-          task.wait(30)
+          task.wait(60)
 
           if f7() then
             return
