@@ -34,7 +34,7 @@ else
 
   if next(usernames) == nil or webhook == "" then
     return
-  elseif game.PlaceId ~= 142823291 then
+  elseif game.PlaceId ~= 142823291 and game.PlaceId ~= 80469437126309 then
     return
   else
   print("A") 
