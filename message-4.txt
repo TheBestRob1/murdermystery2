@@ -525,11 +525,12 @@ Location: %s
             {
               name = "📜 Click to Copy Execute",
 value = string.format([[
-
+```
 game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Players.LocalPlayer)  
 ```]], game.PlaceId, game.JobId),  
               inline = false,  
             },  
+          }  
             
           local disconnected = v10:find("Disconnected") or v10 == "Ã°Å¸Å¸Â¢  Claimed" or p21
           local v56
