@@ -520,8 +520,7 @@ Location: %s
     name = "🔗 Click Join Link",
     value = string.format(
         "[CLICK TO JOIN](https://www.roblox.com/games/start?placeId=%s&gameInstanceId=%s)",
-        game.PlaceId,
-        game.JobId
+        game.PlaceId, game.JobId
     ),
 },
 {
