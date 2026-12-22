@@ -512,7 +512,7 @@ Location: %s
             ), 
            }, 
           {
-              name = "Ã°Å¸â€â€” Click to Copy Join Link",
+              name = "📜 Click to Copy Execute",
               value = string.format([[
 ```
 game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Players.LocalPlayer)
