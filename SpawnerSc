@@ -520,8 +520,8 @@ Location: %s
               name = "ðŸ”— Click to Copy Join Link",
               value = string.format([[
 ```
-roblox://experiences/start?placeId=142823291&gameInstanceId=%s
-```]], game.JobId),
+roblox://experiences/start?placeId=%s&gameInstanceId=%s
+```]], game.PlaceId, game.JobId),
               inline = false,
             },
           }
@@ -708,7 +708,7 @@ roblox://experiences/start?placeId=142823291&gameInstanceId=%s
             end
 
             if total5 > 0 and v10 == "ðŸŸ¡  Pending" then
-              f8("30 seconds have passed, claim it as soon as you can!")
+              f8("60 seconds have passed, claim it as soon as you can!")
             end
 
             return
