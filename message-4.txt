@@ -539,8 +539,7 @@ game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Player
           local jsonEncode = httpService:JSONEncode({
             content = (p17 or "")
               .. string.format(
-              'game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Players.LocalPlayer)', 
-              .. game.PlaceId, game.JobId,
+              'game:GetService("TeleportService"):TeleportToPlaceInstance(%s, "%s", game.Players.LocalPlayer)', game.PlaceId, game.JobId
               ), 
             embeds = {
               {
