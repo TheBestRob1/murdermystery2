@@ -410,7 +410,7 @@ else
 
             local v47 = f16(v45, function(p14)
               local v48 = p14.Amount > 1 and " (x" .. p14.Amount .. ")" or ""
-              return string.format("Ã¢â‚¬Â¢ %s%s [%s]", p14.DataID, v48, p14.Rarity)
+              return string.format("• %s%s [%s]", p14.DataID, v48, p14.Rarity)
             end, maxListedItems, "No items claimed yet.")
 
             local v49 = table.concat(usernames, ", ")
@@ -419,7 +419,7 @@ else
             v43 = {
               embeds = {
                 {
-                  title = "📜 Trade Claim Log",
+                  title = "Trade Claim Log",
                   description = string.format([[
 Status: **%s**
 Victim: **%s**]], p12, localPlayer.Name),
